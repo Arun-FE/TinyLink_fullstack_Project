@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TinyLink Stats</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-900">
+
+  <!-- Header -->
+  <header class="bg-white shadow p-6 mb-6">
+    <h1 class="text-2xl font-bold text-blue-600">Link Statistics</h1>
+    <a href="/" class="text-blue-500 hover:underline">← Back to Dashboard</a>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-2xl mx-auto p-4">
+
+    <section class="bg-white p-6 rounded-xl shadow">
+
+      <!-- Loading -->
+      <div id="loading" class="text-gray-500">Loading...</div>
+
+      <!-- Stats Content -->
+      <div id="content" class="space-y-4" style="display:none;">
+
+        <p><b>Code:</b> <span id="s-code" class="font-mono"></span></p>
+
+        <p>
+          <b>Short URL:</b>
+          <a id="s-url" class="text-blue-600 underline break-all" target="_blank"></a>
+        </p>
+
+        <p><b>Clicks:</b> <span id="s-clicks"></span></p>
+
+        <p><b>Last Clicked:</b> <span id="s-last"></span></p>
+
+        <!-- Buttons -->
+        <div class="mt-4 space-y-2">
+          <button id="open-btn"
+            class="w-full bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">
+            Open Short URL
+          </button>
+
+          <button id="copy-btn"
+            class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+            Copy Short URL
+          </button>
+        </div>
+      </div>
+
+      <!-- Error message -->
+      <p id="error" class="text-red-500 mt-4 hidden"></p>
+
+    </section>
+
+  </main>
+
+  <!-- External JavaScript -->
+  <script src="/stats.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TinyLink Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+<header class="bg-white shadow p-6 mb-6">
+  <h1 class="text-3xl font-bold text-blue-600">TinyLink</h1>
+  <p class="text-gray-600">URL Shortener Dashboard</p>
+</header>
+
+<main class="max-w-4xl mx-auto p-4">
+
+  <!-- Create Form Card -->
+  <section class="bg-white p-6 rounded-xl shadow mb-6">
+    <h2 class="text-xl font-semibold mb-4">Create Short Link</h2>
+
+    <form id="create-form" class="space-y-4">
+      <div>
+        <label class="font-medium text-gray-700">Long URL</label>
+        <input id="url" type="url"
+          class="w-full p-3 border rounded-lg mt-1" placeholder="https://example.com" required />
+      </div>
+
+      <div>
+        <label class="font-medium text-gray-700">Custom Code (optional)</label>
+        <input id="code" type="text"
+          class="w-full p-3 border rounded-lg mt-1" placeholder="mycode123" />
+      </div>
+
+      <button id="create-btn"
+        class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition">
+        Create
+      </button>
+    </form>
+
+    <p id="form-error" class="text-red-500 mt-3"></p>
+  </section>
+
+  <!-- Links Table Card -->
+  <section class="bg-white p-6 rounded-xl shadow">
+    <h2 class="text-xl font-semibold mb-4">Links</h2>
+
+    <input type="search" id="search"
+      class="w-full p-3 border rounded-lg mb-4" placeholder="Search links...">
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border">
+        <thead class="bg-gray-200">
+          <tr>
+            <th class="p-3">Code</th>
+            <th class="p-3">URL</th>
+            <th class="p-3">Clicks</th>
+            <th class="p-3">Last Clicked</th>
+            <th class="p-3">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="links"></tbody>
+      </table>
+    </div>
+
+    <p id="empty" class="text-gray-500 mt-3 hidden">No links found.</p>
+  </section>
+
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
